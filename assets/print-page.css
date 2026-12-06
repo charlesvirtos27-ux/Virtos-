@@ -264,3 +264,25 @@ body.cartel { background: radial-gradient(110% 55% at 50% 0%, rgba(255,255,255,0
 .cartel .fine { text-align: center; }
 .cartel .fine.orig { margin-top: 0.3rem; }
 @media (prefers-reduced-motion: reduce) { .cartel .bx-left i { animation: none; } .cartel .cta, .cartel .cta .go { transition: none; } }
+
+/* ===== Noir et blanc : le site entier passe en monochrome, fond noir, texte blanc, aucune couleur d'accent ===== */
+body.cartel { --wall: #000; --ink: #fff; --muted: rgba(255,255,255,0.6); background: #000; color: #fff; }
+html:has(body.cartel) { background: #000; }
+.cartel .meta, .cartel .stock, .cartel .terms, .cartel .spec p, .cartel .buy .stock { color: #cfcfcf; }
+.cartel .spec .spec-it { color: #bdbdbd; }
+.cartel .fine, .cartel .edl, .cartel .bx-eth, .cartel .bx-ship, .cartel .bx-k, .cartel .bx-next { color: #8a8a8a; }
+.cartel .wall .framed:focus-visible, .cartel .cta:focus-visible { outline-color: #fff; }
+.cartel .bx { background: #000; border: 1px solid rgba(255,255,255,0.22); box-shadow: none; }
+.cartel .bx-price, .cartel .bx-left { color: #fff; }
+.cartel .bx-rule { background: rgba(255,255,255,0.3); }
+.cartel .bx-left i, .cartel[data-accent] .bx-left i { background: #fff; animation: none; box-shadow: none; }
+.cartel .cta, .cartel[data-accent] .cta { background: #fff; color: #000; box-shadow: none; }
+.cartel .cta:hover { background: #d6d6d6; box-shadow: none; }
+.cartel .buy .btn, .cartel[data-accent] .buy .btn { background: #fff; border-color: #fff; color: #000; box-shadow: none; }
+.cartel .buy .btn:hover, .cartel[data-accent] .buy .btn:hover { background: #d6d6d6; filter: none; }
+.cartel .buy .btn small::before, .cartel[data-accent] .buy .btn small::before { background: #000; }
+.sbar { background: rgba(0,0,0,0.94); box-shadow: 0 -1px 0 rgba(255,255,255,0.14); }
+.sinfo strong { color: #fff; } .sinfo span { color: #8a8a8a; }
+.sbtn, .cartel[data-accent] .sbtn { background: #fff; color: #000; box-shadow: none; }
+.zoom { background: rgba(0,0,0,0.96); }
+.zoom-ico { background: rgba(0,0,0,0.7); color: #fff; }
