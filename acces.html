@@ -4,18 +4,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Alegreya:ital,wght@1,700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b0a;--ink:#ecebe6;--muted:#8d8c86;--line:#34332f;--btn:#ecebe6;--btn-ink:#0b0b0a}
+:root{--bg:#000;--ink:#fff;--muted:#8a8a8a;--line:#333;--btn:#fff;--btn-ink:#000}
 *{box-sizing:border-box}
 html{background:var(--bg)}
-body{margin:0;min-height:100vh;background:radial-gradient(90% 60% at 50% 0%,#1b1a18 0%,rgba(11,11,10,0) 70%),var(--bg);color:var(--ink);font-family:Inter,sans-serif;display:grid;place-items:center;padding:28px 20px}
-.demo{font-size:.76rem;color:#6c6b66;text-align:center;margin:0 0 22px;max-width:380px;line-height:1.5}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;display:grid;place-items:center;padding:28px 20px}
+.demo{font-size:.76rem;color:#6a6a6a;text-align:center;margin:0 0 22px;max-width:380px;line-height:1.5}
 .gate{position:relative;width:min(380px,100%)}
 .sig{position:relative;display:block;width:min(74vw,340px);aspect-ratio:1.55;margin:0 auto 8px;padding:0;font-size:inherit;font-weight:inherit;cursor:pointer}
 #signature{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 @media (min-width:700px){.sig{width:min(40vw,380px)}}
 @media (max-height:700px){.sig{width:min(60vw,300px)}}
 #signature:active{cursor:grabbing}
-#signature:focus-visible{outline:1px solid #55544f;outline-offset:4px}
+#signature:focus-visible{outline:1px solid #555;outline-offset:4px}
 .logo-fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-family:Alegreya,serif;font-style:italic;font-weight:700;font-size:clamp(2.6rem,12vw,3.6rem);letter-spacing:-.01em}
 .sig.no-3d .logo-fallback{display:flex}
 .sig.no-3d #signature{display:none}
@@ -27,8 +27,8 @@ h2{font-family:Alegreya,serif;font-style:italic;font-weight:700;font-size:2.4rem
 .tab{background:none;border:0;font:inherit;font-size:.84rem;letter-spacing:.04em;color:var(--muted);padding:12px 4px;cursor:pointer;border-bottom:1.5px solid transparent;margin-bottom:-1px}
 .tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
 label.l{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
-input[type=email],input[type=text],input[type=password]{width:100%;height:46px;border:0;border-bottom:1px solid #4a4944;background:transparent;padding:0 1px;font:inherit;font-size:1rem;color:var(--ink);border-radius:0;caret-color:var(--ink)}
-input::placeholder{color:#55544f}
+input[type=email],input[type=text],input[type=password]{width:100%;height:46px;border:0;border-bottom:1px solid #4a4a4a;background:transparent;padding:0 1px;font:inherit;font-size:1rem;color:var(--ink);border-radius:0;caret-color:var(--ink)}
+input::placeholder{color:#555}
 input:focus{outline:none;border-bottom-color:var(--ink)}
 input:-webkit-autofill{-webkit-text-fill-color:var(--ink);transition:background-color 9999s}
 .row{display:grid;gap:22px;margin-bottom:22px}
@@ -37,11 +37,11 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--ink);transition:background-
 .btn{width:100%;height:52px;border:0;border-radius:2px;background:var(--btn);color:var(--btn-ink);font:inherit;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0 22px;transition:opacity .2s}
 .btn:hover{opacity:.88}
 .btn i{font-style:normal;font-size:1.1rem;letter-spacing:0}
-.err{display:none;color:#e0907f;font-size:.8rem;margin:14px 0 0;text-align:center}
+.err{display:none;color:#fff;font-size:.8rem;margin:14px 0 0;text-align:center}
 .err.on{display:block}
 .panel[hidden]{display:none}
 .hp{position:absolute;left:-9999px;opacity:0}
-.fine{font-size:.7rem;color:#6c6b66;text-align:center;margin:22px 0 0;line-height:1.6}
+.fine{font-size:.7rem;color:#6a6a6a;text-align:center;margin:22px 0 0;line-height:1.6}
 .ok{text-align:center}
 .ok .btn{margin-top:8px}
 .x{position:fixed;top:14px;right:16px;width:36px;height:36px;border:0;background:transparent;color:var(--muted);font-size:1.5rem;line-height:1;cursor:pointer;border-radius:50%}
@@ -57,14 +57,14 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--ink);transition:background-
 
 /* ===== Version épurée et centrée : champs et boutons arrondis, texte centré, aucun libellé superflu ===== */
 body{min-height:100svh;padding:24px 20px}
-.demo{position:fixed;left:0;right:0;bottom:12px;margin:0 auto;max-width:320px;font-size:.66rem;color:#4f4e4a;line-height:1.5;pointer-events:none;z-index:1}
+.demo{position:fixed;left:0;right:0;bottom:12px;margin:0 auto;max-width:320px;font-size:.66rem;color:#4f4f4f;line-height:1.5;pointer-events:none;z-index:1}
 .gate{width:min(340px,100%);text-align:center}
 .sig{margin:0 auto 14px}
-.steps{margin:0 0 18px;color:#6c6b66}
+.steps{margin:0 0 18px;color:#6a6a6a}
 label.l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .row{margin-bottom:12px;gap:0}
 input[type=email],input[type=text],input[type=password]{height:52px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);padding:0 24px;text-align:center;font-size:.98rem;transition:border-color .2s,background .2s}
-input[type=email]:focus,input[type=text]:focus,input[type=password]:focus{border-color:#8d8c86;background:rgba(255,255,255,.05)}
+input[type=email]:focus,input[type=text]:focus,input[type=password]:focus{border-color:#8a8a8a;background:rgba(255,255,255,.05)}
 .code{letter-spacing:.5em;text-indent:.5em;font-size:1.1rem}
 .btn{height:54px;border-radius:999px;justify-content:center;gap:12px;font-size:.76rem;letter-spacing:.14em;margin-top:6px}
 .btn i{transition:transform .2s}
@@ -74,8 +74,8 @@ input[type=email]:focus,input[type=text]:focus,input[type=password]:focus{border
 .linkb{margin-top:14px}
 
 /* Modalités tout en bas de la page ; la note de maquette en haut */
-.demo{position:fixed;top:12px;left:0;right:0;margin:0 auto;max-width:340px;font-size:.66rem;color:#4f4e4a;line-height:1.5;pointer-events:none;z-index:1}
-.terms{position:fixed;left:0;right:0;bottom:16px;margin:0 auto;max-width:340px;padding:0 20px;font-size:.68rem;line-height:1.55;color:#6c6b66;text-align:center;z-index:1}
+.demo{position:fixed;top:12px;left:0;right:0;margin:0 auto;max-width:340px;font-size:.66rem;color:#4f4f4f;line-height:1.5;pointer-events:none;z-index:1}
+.terms{position:fixed;left:0;right:0;bottom:16px;margin:0 auto;max-width:340px;padding:0 20px;font-size:.68rem;line-height:1.55;color:#6a6a6a;text-align:center;z-index:1}
 
 /* Étape 2 : l'aide (boîte de réception, autre adresse) tout en bas, au-dessus des modalités */
 .s2foot{position:fixed;left:0;right:0;bottom:56px;margin:0 auto;max-width:340px;padding:0 20px;text-align:center;z-index:1}
@@ -83,7 +83,7 @@ input[type=email]:focus,input[type=text]:focus,input[type=password]:focus{border
 .s2foot .fine{margin:0}
 
 /* Avis « regardez dans les spams » : bien visible, sobre */
-.spam{margin:4px 0 0;padding:14px 18px;border:1px solid #3d3b36;border-radius:18px;background:rgba(255,255,255,.04);text-align:center;font-size:.84rem;line-height:1.55;color:var(--muted)}
+.spam{margin:4px 0 0;padding:14px 18px;border:1px solid #3a3a3a;border-radius:18px;background:rgba(255,255,255,.04);text-align:center;font-size:.84rem;line-height:1.55;color:var(--muted)}
 .spam b{display:block;margin-bottom:2px;font-size:.92rem;font-weight:600;color:var(--ink);letter-spacing:.01em}
 </style></head><body>
 <div class="gate-wrap">
@@ -143,10 +143,10 @@ input[type=email]:focus,input[type=text]:focus,input[type=password]:focus{border
       var g = cv.getContext('2d');
       var grad = g.createLinearGradient(0, 0, 0, 512);
       grad.addColorStop(0, '#ffffff');
-      grad.addColorStop(0.30, '#e4f1fc');
-      grad.addColorStop(0.50, '#a9cdee');
-      grad.addColorStop(0.68, '#5f8bc0');
-      grad.addColorStop(1, '#2d5084');
+      grad.addColorStop(0.30, '#eeeeee');
+      grad.addColorStop(0.50, '#bcbcbc');
+      grad.addColorStop(0.68, '#7c7c7c');
+      grad.addColorStop(1, '#383838');
       g.fillStyle = grad; g.fillRect(0, 0, 1024, 512);
       g.shadowColor = '#ffffff';
       for (var i = 0; i < 9; i++) {
@@ -154,8 +154,8 @@ input[type=email]:focus,input[type=text]:focus,input[type=password]:focus{border
         g.fillStyle = 'rgba(255,255,255,0.9)';
         g.fillRect(i * 128 + 20, 70, 26 + (i % 3) * 22, 250);
       }
-      g.shadowBlur = 30; g.shadowColor = '#27456f';
-      g.fillStyle = 'rgba(40,78,130,0.8)';
+      g.shadowBlur = 30; g.shadowColor = '#262626';
+      g.fillStyle = 'rgba(40,40,40,0.8)';
       for (var j = 0; j < 9; j++) g.fillRect(j * 128 + 78, 150, 34, 230);
       g.shadowBlur = 60; g.shadowColor = '#fff';
       g.fillStyle = 'rgba(255,255,255,0.95)';
@@ -196,7 +196,7 @@ input[type=email]:focus,input[type=text]:focus,input[type=password]:focus{border
     geo.center();
 
     var mat = new THREE.MeshPhysicalMaterial({
-      color: 0xa8c4e8, metalness: 1, roughness: 0.2,
+      color: 0xdcdcdc, metalness: 1, roughness: 0.2,
       clearcoat: 0.8, clearcoatRoughness: 0.06,
       envMap: makeEnv(), envMapIntensity: 1.25
     });

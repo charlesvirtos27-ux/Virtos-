@@ -13,31 +13,31 @@
   <style>
     /* « A love story » en multivers : une toile à la fois, en grand, que l'on fait passer d'un univers à l'autre
        (la galerie, un salon, un loft, une chambre) pour se l'imaginer chez soi. Décor en WebGL (three.js), interface en HTML. */
-    :root { --ink: #111214; --muted: #6b6f76; --line: rgba(0,0,0,0.1);
+    :root { --ink: #ffffff; --muted: #8a8a8a; --line: rgba(255,255,255,0.18);
             --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-io: cubic-bezier(0.77, 0, 0.175, 1); }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; overflow: hidden; background: #e9e6e0; }
+    html, body { height: 100%; overflow: hidden; background: #000; }
     body { font-family: 'Inter', system-ui, sans-serif; font-weight: 300; color: var(--ink); -webkit-font-smoothing: antialiased; overscroll-behavior: none;
            -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
     canvas#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; outline: none; cursor: grab; }
     canvas#scene.drag { cursor: grabbing; }
-    .fade { position: fixed; inset: 0; z-index: 2; background: #f2f0ec; opacity: 0; pointer-events: none; transition: opacity 200ms ease; }
+    .fade { position: fixed; inset: 0; z-index: 2; background: #000; opacity: 0; pointer-events: none; transition: opacity 200ms ease; }
     .fade.on { opacity: 1; }
 
-    .glass { background: rgba(255,255,255,0.78); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 12px 40px -18px rgba(0,0,0,0.25); }
+    .glass { background: rgba(0,0,0,0.72); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 0 0 1px rgba(255,255,255,0.14), 0 12px 40px -18px rgba(0,0,0,0.5); }
     .back { position: fixed; z-index: 10; top: calc(1rem + env(safe-area-inset-top, 0px)); left: 1rem; padding: 0.5rem 0.9rem; border-radius: 999px;
-            font-size: 0.95rem; letter-spacing: 0.05em; color: #000; text-decoration: none; transition: transform 160ms var(--ease-out); }
+            font-size: 0.95rem; letter-spacing: 0.05em; color: #fff; text-decoration: none; transition: transform 160ms var(--ease-out); }
     .back:active { transform: scale(0.97); }
-    .walk { position: fixed; z-index: 10; top: calc(1rem + env(safe-area-inset-top, 0px)); right: 5.6rem; display: none; align-items: center; min-height: 2.3rem; padding: 0 0.95rem; border-radius: 999px; font: 500 0.66rem/1 'Inter', sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: #000; text-decoration: none; transition: transform 160ms var(--ease-out); }
+    .walk { position: fixed; z-index: 10; top: calc(1rem + env(safe-area-inset-top, 0px)); right: 5.6rem; display: none; align-items: center; min-height: 2.3rem; padding: 0 0.95rem; border-radius: 999px; font: 500 0.66rem/1 'Inter', sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: #fff; text-decoration: none; transition: transform 160ms var(--ease-out); }
     .walk:active { transform: scale(0.97); }
     @media (min-width: 900px) { .walk { display: inline-flex; } }
     .series { position: fixed; z-index: 10; top: calc(1rem + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); display: inline-flex; padding: 0.15rem; border-radius: 999px;
-              background: rgba(255,255,255,0.78); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 0 0 1px rgba(0,0,0,0.06); }
+              background: rgba(0,0,0,0.72); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 0 0 1px rgba(255,255,255,0.14); }
     .series button { appearance: none; border: 0; background: transparent; min-height: 2.3rem; padding: 0 0.95rem; border-radius: 999px; cursor: pointer; white-space: nowrap;
-                     font: 500 0.66rem/1 'Inter', sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #3a3e45; transition: background 200ms var(--ease-out), color 200ms var(--ease-out), transform 160ms var(--ease-out); }
-    .series button[aria-pressed="true"] { background: #111; color: #fff; }
+                     font: 500 0.66rem/1 'Inter', sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #bdbdbd; transition: background 200ms var(--ease-out), color 200ms var(--ease-out), transform 160ms var(--ease-out); }
+    .series button[aria-pressed="true"] { background: #fff; color: #000; }
     .series button:active { transform: scale(0.97); }
-    @media (hover: hover) { .series button:not([aria-pressed="true"]):hover { color: #000; background: rgba(0,0,0,0.06); } }
+    @media (hover: hover) { .series button:not([aria-pressed="true"]):hover { color: #fff; background: rgba(255,255,255,0.1); } }
     @media (max-width: 720px) { .series { top: calc(3.7rem + env(safe-area-inset-top, 0px)); } .series button { padding: 0 0.8rem; letter-spacing: 0.14em; } }
 
     /* Le cartel : la toile en cours, ses univers, l'envie de l'avoir chez soi */
@@ -47,29 +47,29 @@
     .who { min-width: 0; }
     .count { font: 500 0.62rem/1 'Inter', sans-serif; letter-spacing: 0.22em; color: var(--muted); font-variant-numeric: tabular-nums; }
     .who h1 { margin-top: 0.35rem; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1; letter-spacing: 0.005em; }
-    .who p { margin-top: 0.4rem; font-size: 0.86rem; line-height: 1.5; color: #33373d; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .who p { margin-top: 0.4rem; font-size: 0.86rem; line-height: 1.5; color: #cfcfcf; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
     .who .meta { margin-top: 0.3rem; font-size: 0.74rem; letter-spacing: 0.02em; color: var(--muted); }
     .side { display: flex; flex-direction: column; align-items: flex-end; gap: 0.7rem; }
-    .worlds { display: inline-flex; padding: 0.2rem; border-radius: 999px; background: rgba(0,0,0,0.05); }
+    .worlds { display: inline-flex; padding: 0.2rem; border-radius: 999px; background: rgba(255,255,255,0.08); }
     .worlds button { appearance: none; border: 0; background: transparent; min-height: 2.3rem; padding: 0 0.9rem; border-radius: 999px; cursor: pointer;
-                     font: 500 0.72rem/1 'Inter', sans-serif; letter-spacing: 0.08em; color: #3a3e45; transition: background 200ms var(--ease-out), color 200ms var(--ease-out), transform 160ms var(--ease-out); }
-    .worlds button[aria-pressed="true"] { background: #111; color: #fff; }
+                     font: 500 0.72rem/1 'Inter', sans-serif; letter-spacing: 0.08em; color: #bdbdbd; transition: background 200ms var(--ease-out), color 200ms var(--ease-out), transform 160ms var(--ease-out); }
+    .worlds button[aria-pressed="true"] { background: #fff; color: #000; }
     .worlds button:active { transform: scale(0.97); }
-    @media (hover: hover) { .worlds button:not([aria-pressed="true"]):hover { color: #000; background: rgba(0,0,0,0.06); } }
+    @media (hover: hover) { .worlds button:not([aria-pressed="true"]):hover { color: #fff; background: rgba(255,255,255,0.1); } }
     .act { display: flex; gap: 0.5rem; align-items: center; }
-    .nav { appearance: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 1rem; color: #000;
+    .nav { appearance: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid var(--line); background: #000; cursor: pointer; font-size: 1rem; color: #fff;
            display: grid; place-items: center; transition: transform 160ms var(--ease-out), border-color 160ms var(--ease-out); }
     .nav:active { transform: scale(0.94); }
-    @media (hover: hover) { .nav:hover { border-color: #000; } }
-    .cta { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.6rem; padding: 0 1.2rem; border-radius: 999px; background: #111; color: #fff; text-decoration: none;
+    @media (hover: hover) { .nav:hover { border-color: #fff; } }
+    .cta { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.6rem; padding: 0 1.2rem; border-radius: 999px; background: #fff; color: #000; text-decoration: none;
            font: 500 0.74rem/1 'Inter', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; transition: transform 160ms var(--ease-out), background 160ms var(--ease-out); }
     .cta:active { transform: scale(0.97); }
-    @media (hover: hover) { .cta:hover { background: #2c3036; } }
+    @media (hover: hover) { .cta:hover { background: #d6d6d6; } }
     .cta i { font-style: normal; transition: transform 200ms var(--ease-out); }
     @media (hover: hover) { .cta:hover i { transform: translateX(3px); } }
 
     .hint { position: fixed; z-index: 9; left: 50%; top: calc(4.2rem + env(safe-area-inset-top, 0px)); transform: translateX(-50%); padding: 0.45rem 0.9rem; border-radius: 999px;
-            font: 400 0.7rem/1.4 'Inter', sans-serif; letter-spacing: 0.03em; color: #2c3036; white-space: nowrap; transition: opacity 400ms ease, transform 400ms var(--ease-out); }
+            font: 400 0.7rem/1.4 'Inter', sans-serif; letter-spacing: 0.03em; color: #fff; white-space: nowrap; transition: opacity 400ms ease, transform 400ms var(--ease-out); }
     .hint.gone { opacity: 0; transform: translate(-50%, -6px); pointer-events: none; }
 
     @media (max-width: 720px) {
@@ -84,14 +84,14 @@
       .hint { top: calc(6.9rem + env(safe-area-inset-top, 0px)); white-space: normal; text-align: center; width: calc(100% - 2rem); border-radius: 12px; }
     }
 
-    .veil { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: #f2f0ec; text-align: center; transition: opacity 700ms ease, visibility 0s linear 700ms; }
+    .veil { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: #000; text-align: center; transition: opacity 700ms ease, visibility 0s linear 700ms; }
     .veil.done { opacity: 0; visibility: hidden; }
     .veil small { display: block; font: 500 0.66rem/1 'Inter', sans-serif; letter-spacing: 0.26em; text-transform: uppercase; color: var(--muted); }
     .veil strong { display: block; margin-top: 0.7rem; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(2.4rem, 9vw, 3.6rem); }
-    .veil .load { width: 9rem; height: 1px; margin: 1.4rem auto 0; background: rgba(0,0,0,0.1); }
-    .veil .load i { display: block; height: 100%; width: 0; background: #000; transition: width 300ms var(--ease-out); }
+    .veil .load { width: 9rem; height: 1px; margin: 1.4rem auto 0; background: rgba(255,255,255,0.15); }
+    .veil .load i { display: block; height: 100%; width: 0; background: #fff; transition: width 300ms var(--ease-out); }
     .veil .fail { display: none; margin-top: 1.2rem; font-size: 0.95rem; line-height: 1.6; }
-    .veil .fail a { color: #000; }
+    .veil .fail a { color: #fff; }
     .veil.nogl .load { display: none; }
     .veil.nogl .fail { display: block; }
     html.embed #back, html.embed #walk, html.embed #series { display: none !important; }

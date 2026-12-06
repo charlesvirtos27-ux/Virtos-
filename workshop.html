@@ -13,17 +13,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,500&family=Unbounded:wght@500&family=Alegreya:ital,wght@1,700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #111;
-      --muted: #6b6b6b;
-      --line: #e8e6e1;
-      --tile: #f5f4f1;
+      --ink: #fff;
+      --muted: #8a8a8a;
+      --line: #2e2e2e;
+      --tile: #111;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { height: 100%; }
     body {
       min-height: 100%;
-      background: #FFFFFF;
+      background: #000000;
       color: var(--ink);
       font-family: 'Inter', sans-serif;
       font-weight: 300;
@@ -40,12 +40,12 @@
       top: 1rem; left: 1rem;
       padding: 0.5rem 0.9rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       font-size: 0.95rem;
       letter-spacing: 0.05em;
       color: #000;
       text-decoration: none;
-      opacity: 0.6;
+      opacity: 1;
       transition: opacity 0.25s ease;
     }
     .back:hover, .back:focus-visible { opacity: 1; }
@@ -69,22 +69,22 @@
     .ctab:hover { color: var(--ink); }
     .ttag { display: inline-block; margin-left: 0.5rem; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase; vertical-align: middle; font-family: 'Inter', sans-serif; font-weight: 500; }
     .ctab:not([data-id="prints"]) .ttag { background: var(--line); color: var(--muted); }
-    .ctab[data-id="prints"] .ttag { background: var(--ink); color: #fff; }
+    .ctab[data-id="prints"] .ttag { background: var(--ink); color: #000; }
     .ctab[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
     .pick { position: relative; display: inline-block; }
     .pick select { appearance: none; -webkit-appearance: none; color: var(--ink); padding-right: 1.5rem; cursor: pointer; }
     .pick::after { content: ''; position: absolute; right: 0.3rem; top: 50%; width: 0.45rem; height: 0.45rem; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: translateY(-80%) rotate(45deg); pointer-events: none; }
-    .stitle { margin-top: 1rem; font-family: 'Alegreya', 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: clamp(2.6rem, 10vw, 4rem); line-height: 1; color: #000; }
+    .stitle { margin-top: 1rem; font-family: 'Alegreya', 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: clamp(2.6rem, 10vw, 4rem); line-height: 1; color: #fff; }
     .stitle[hidden], .stext[hidden] { display: none; }
     .sfiche { margin: 1.8rem auto 0; max-width: 22rem; text-align: center; }
     .sfiche[hidden] { display: none; }
     .sf-price { margin-top: 1.1rem; font-size: 1.7rem; font-weight: 500; line-height: 1.1; }
     .sf-price span { font-size: 0.95rem; font-weight: 400; color: var(--muted); }
-    .sf-lines { font-size: 0.95rem; line-height: 1.75; color: #34342f; }
+    .sf-lines { font-size: 0.95rem; line-height: 1.75; color: #cfcfcf; }
     .sf-title { font-family: 'Alegreya', 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 1.8rem; line-height: 1.15; margin: 0 0 0.9rem; }
     .sf-img { display: block; width: min(200px, 56vw); height: auto; margin: 0 auto 1.1rem; box-shadow: 0 0 0 1px var(--line); }
     .sf-state { margin-top: 0.9rem; font-style: italic; font-size: 0.95rem; color: var(--muted); }
-    .sf-state.sold { color: #34342f; }
+    .sf-state.sold { color: #cfcfcf; }
     .sf-buy { margin-top: 1.2rem; display: block; }
     .sf-sold { margin: 1.3rem auto 0; max-width: 28rem; padding: 0 1rem; text-align: center; font-style: italic; font-size: 1.12rem; line-height: 1.5; color: var(--ink); }
     .stext { margin-top: 0.6rem; font-size: 0.95rem; line-height: 1.5; color: var(--muted); }
@@ -129,13 +129,13 @@
     .thumbs.cover .frame img { object-fit: cover; }
     .tile .tcap { display: none; }   /* pas de légende sous les photos du ruban qui défile */
     .tcap { display: block; margin-top: 0.8rem; text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.2rem; }
-    .frame { position: relative; aspect-ratio: 21 / 29.7; background: #fff; box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
+    .frame { position: relative; aspect-ratio: 21 / 29.7; background: #111; box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
     .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
     .tools { margin-top: 1rem; display: flex; justify-content: center; font-size: 0.8rem; letter-spacing: 0.04em; color: var(--muted); }
     .skpick { position: relative; width: fit-content; margin: 1.8rem auto 0; }
     .skpick select {
       appearance: none; -webkit-appearance: none; cursor: pointer;
-      border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink);
+      border: 1px solid var(--line); border-radius: 999px; background: #000; color: var(--ink);
       font: inherit; font-size: 0.95rem; padding: 0.7rem 2.6rem 0.7rem 1.2rem; min-width: 14rem;
     }
     .skpick select:hover { border-color: var(--ink); }
@@ -152,7 +152,7 @@
     .notify form[hidden] { display: none; }
     .notify input[type="email"] {
       flex: 1 1 14rem; min-width: 0; padding: 0.9rem 1.1rem; border: 1px solid var(--line); border-radius: 999px;
-      font: inherit; font-size: 1rem; color: var(--ink); background: #fff;
+      font: inherit; font-size: 1rem; color: var(--ink); background: #000;
     }
     .notify input[type="email"]:focus { outline: 2px solid var(--ink); outline-offset: 2px; border-color: var(--ink); }
     .notify .btn { flex: 0 0 auto; width: auto; padding: 0.9rem 1.6rem; }
@@ -173,17 +173,17 @@
       display: block; width: 100%; text-align: center; padding: 1rem 1.2rem; border-radius: 999px; border: 1px solid var(--ink);
       font-size: 1rem; font-weight: 500; letter-spacing: 0.03em; text-decoration: none; transition: background 0.2s ease, color 0.2s ease;
     }
-    .btn.primary { background: var(--ink); color: #fff; }
-    .btn.primary:hover { background: #333; }
-    .btn.ghost { background: #fff; color: var(--ink); margin-top: 0.6rem; font-weight: 400; }
+    .btn.primary { background: var(--ink); color: #000; }
+    .btn.primary:hover { background: #d6d6d6; }
+    .btn.ghost { background: #000; color: var(--ink); margin-top: 0.6rem; font-weight: 400; }
     .btn.ghost:hover { background: var(--tile); }
     .btn[aria-disabled="true"] { opacity: 0.4; pointer-events: none; }
 
     /* Fiche œuvre */
     .view[hidden] { display: none; }
-    .view { position: fixed; inset: 0; z-index: 30; background: #fff; overflow-y: auto; overscroll-behavior: contain; }
+    .view { position: fixed; inset: 0; z-index: 30; background: #000; overflow-y: auto; overscroll-behavior: contain; }
     .bar {
-      position: sticky; top: 0; z-index: 2; background: rgba(255,255,255,0.94); backdrop-filter: blur(6px);
+      position: sticky; top: 0; z-index: 2; background: rgba(0,0,0,0.94); backdrop-filter: blur(6px);
       display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 1rem; border-bottom: 1px solid var(--line);
     }
     .bar .nav { display: flex; gap: 0.3rem; align-items: center; font-size: 0.85rem; color: var(--muted); }
@@ -213,7 +213,7 @@
     .assure:empty { display: none; }
     .buy-desktop { margin-top: 1.4rem; }
     .buy-mobile {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; background: rgba(255,255,255,0.97); border-top: 1px solid var(--line);
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; background: rgba(0,0,0,0.97); border-top: 1px solid var(--line);
       padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 0.6rem;
     }
     .mrow { display: flex; gap: 0.9rem; align-items: center; }
@@ -251,7 +251,7 @@
     .tmeta { display: block; margin-top: 0.15rem; text-align: center; font-size: 0.8rem; color: var(--muted); }
     .formats { margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
     .formats:empty { display: none; }
-    .fmt { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 0.55rem 1.1rem; font-size: 0.95rem; display: flex; gap: 0.6rem; align-items: baseline; }
+    .fmt { border: 1px solid var(--line); background: #000; border-radius: 999px; padding: 0.55rem 1.1rem; font-size: 0.95rem; display: flex; gap: 0.6rem; align-items: baseline; }
     .fmt small { color: var(--muted); font-size: 0.78rem; }
     .fmt[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
     .edition { margin-top: 1rem; }

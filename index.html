@@ -11,11 +11,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&family=Unbounded:wght@500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --accent:      #A6DDFF;
-      --accent-deep: #5FB3E8;
-      --ink:         #16191D;
-      --muted:       #6B7280;
-      --bg:          #FFFFFF;
+      --accent:      #FFFFFF;
+      --accent-deep: #FFFFFF;
+      --ink:         #FFFFFF;
+      --muted:       #8A8A8A;
+      --bg:          #000000;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,7 +23,7 @@
     html, body { height: 100%; }
 
     body {
-      background: #FFFFFF;
+      background: #000000;
       color: var(--ink);
       font-family: 'Inter', sans-serif;
       font-weight: 300;
@@ -91,7 +91,7 @@
       font-size: clamp(1.05rem, 3vw, 1.3rem);
       font-weight: 500;
       letter-spacing: 0.01em;
-      color: #000;
+      color: #fff;
       text-decoration: none;
     }
     .home-menu a::after {
@@ -119,7 +119,7 @@
     .home-social a {
       display: inline-flex; align-items: center; justify-content: center;
       width: 2.75rem; height: 2.75rem;               /* zone de toucher confortable */
-      color: #000; opacity: 0.85; transition: opacity 0.25s ease, transform 0.25s ease;
+      color: #fff; opacity: 0.85; transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .home-social a:hover, .home-social a:focus-visible { opacity: 1; transform: translateY(-2px); }
     .home-social a:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 4px; border-radius: 8px; }
@@ -190,10 +190,10 @@
       var g = cv.getContext('2d');
       var grad = g.createLinearGradient(0, 0, 0, 512);
       grad.addColorStop(0, '#ffffff');
-      grad.addColorStop(0.30, '#e4f1fc');
-      grad.addColorStop(0.50, '#a9cdee');
-      grad.addColorStop(0.68, '#5f8bc0');
-      grad.addColorStop(1, '#2d5084');
+      grad.addColorStop(0.30, '#eeeeee');
+      grad.addColorStop(0.50, '#bcbcbc');
+      grad.addColorStop(0.68, '#7c7c7c');
+      grad.addColorStop(1, '#383838');
       g.fillStyle = grad; g.fillRect(0, 0, 1024, 512);
       g.shadowColor = '#ffffff';
       for (var i = 0; i < 9; i++) {
@@ -201,8 +201,8 @@
         g.fillStyle = 'rgba(255,255,255,0.9)';
         g.fillRect(i * 128 + 20, 70, 26 + (i % 3) * 22, 250);
       }
-      g.shadowBlur = 30; g.shadowColor = '#27456f';
-      g.fillStyle = 'rgba(40,78,130,0.8)';
+      g.shadowBlur = 30; g.shadowColor = '#262626';
+      g.fillStyle = 'rgba(40,40,40,0.8)';
       for (var j = 0; j < 9; j++) g.fillRect(j * 128 + 78, 150, 34, 230);
       g.shadowBlur = 60; g.shadowColor = '#fff';
       g.fillStyle = 'rgba(255,255,255,0.95)';
@@ -243,7 +243,7 @@
     geo.center();
 
     var mat = new THREE.MeshPhysicalMaterial({
-      color: 0xa8c4e8, metalness: 1, roughness: 0.2,
+      color: 0xdcdcdc, metalness: 1, roughness: 0.2,
       clearcoat: 0.8, clearcoatRoughness: 0.06,
       envMap: makeEnv(), envMapIntensity: 1.25
     });

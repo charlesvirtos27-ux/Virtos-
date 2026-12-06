@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Signature 3D — Virtos Charles</title>
 <style>
-  html, body { margin:0; height:100%; background:transparent; overflow:hidden; }
+  html, body { margin:0; height:100%; background:#000; overflow:hidden; }
   canvas { position:fixed; inset:0; width:100%; height:100%; display:block; background:transparent; touch-action:pan-y; cursor:grab; }
   canvas:active { cursor:grabbing; }
-  canvas:focus-visible { outline:2px solid #6a85a0; outline-offset:-4px; }
+  canvas:focus-visible { outline:2px solid #fff; outline-offset:-4px; }
 
   .overlay {
     position: fixed;
@@ -31,14 +31,14 @@
     font-weight: 600;
     letter-spacing: -0.01em;
     line-height: 1.2;
-    color: #16191D;
+    color: #fff;
   }
 
   .coming-soon-subtitle {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: clamp(0.9rem, 2.5vw, 1.1rem);
     font-weight: 300;
-    color: #6B7280;
+    color: #8a8a8a;
     letter-spacing: 0.05em;
     text-transform: uppercase;
   }
@@ -96,10 +96,10 @@
       grad.addColorStop(1,   '#000000');
     } else {
       grad.addColorStop(0,   '#ffffff');
-      grad.addColorStop(0.30,'#e4f1fc');
-      grad.addColorStop(0.50,'#a9cdee');
-      grad.addColorStop(0.68,'#5f8bc0');
-      grad.addColorStop(1,   '#2d5084');
+      grad.addColorStop(0.30,'#eeeeee');
+      grad.addColorStop(0.50,'#bcbcbc');
+      grad.addColorStop(0.68,'#7c7c7c');
+      grad.addColorStop(1,   '#383838');
     }
     g.fillStyle = grad; g.fillRect(0,0,1024,512);
 
@@ -111,8 +111,8 @@
       g.fillRect(x, 70, w, 250);
     }
     g.shadowBlur = 30;
-    g.shadowColor = NOIR ? '#000' : '#27456f';
-    g.fillStyle   = NOIR ? 'rgba(0,0,0,0.9)' : 'rgba(40,78,130,0.8)';
+    g.shadowColor = NOIR ? '#000' : '#262626';
+    g.fillStyle   = NOIR ? 'rgba(0,0,0,0.9)' : 'rgba(40,40,40,0.8)';
     for (var j=0;j<9;j++){
       g.fillRect(j*128 + 78, 150, 34, 230);
     }
@@ -163,7 +163,7 @@
   geo.translate(0, 0, -DEPTH/2);
 
   var mat = new THREE.MeshPhysicalMaterial({
-    color: NOIR ? 0x0b0b0f : 0xa8c4e8,
+    color: NOIR ? 0x0b0b0f : 0xdcdcdc,
     metalness: 1,
     roughness: NOIR ? 0.14 : 0.2,
     clearcoat: 0.8,
