@@ -48,8 +48,10 @@ dd{font-size:14.5px}
 .btn.ghost{border:1px solid var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--bg)}
 .note{margin-top:16px;font-size:12.5px;color:var(--mute)}
-.scale{margin-top:30px;display:flex;align-items:flex-end;gap:14px;color:var(--mute);font-size:11.5px}
-.scale svg{flex:none}
+.room{max-width:1180px;margin:0 auto;padding:0 clamp(16px,5vw,56px) clamp(56px,8vw,96px)}
+.room .eyebrow{margin-bottom:18px}
+.room img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#e3dbcf}
+.room p{margin-top:14px;font-size:12.5px;color:var(--mute)}
 footer{text-align:center;padding:28px 16px 40px;font:400 10.5px Inter;letter-spacing:.3em;color:var(--mute);border-top:1px solid var(--line);max-width:1180px;margin:0 auto}
 .lb{position:fixed;inset:0;background:rgba(20,18,16,.94);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out;z-index:9}
 .lb.on{display:flex}
@@ -87,12 +89,14 @@ footer{text-align:center;padding:28px 16px 40px;font:400 10.5px Inter;letter-spa
       <a class="btn primary" href="https://ig.me/m/thxwereallymadeit" target="_blank" rel="noopener" data-i18n="c1">Acquire via Instagram</a>
       <a class="btn ghost" href="mailto:virtos.charles-pro@outlook.com?subject=Baila%20de%20Dolores" data-i18n="c2">Enquire by email</a>
     </div>
-    <div class="scale" aria-hidden="true">
-      <svg width="64" height="74" viewBox="0 0 64 74"><rect x="2" y="18" width="34" height="42" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="52" cy="6" r="4" fill="currentColor"/><path d="M52 11v30M52 41l-5 32M52 41l5 32M52 18l-7 14M52 18l7 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-      <span data-i18n="scale">Scale: 80 × 100 cm beside a 1.75 m figure</span>
-    </div>
   </section>
 </main>
+
+<section class="room" aria-labelledby="room-t">
+  <p class="eyebrow" id="room-t" data-i18n="room.h">In situ</p>
+  <img src="assets/img/baila-de-dolores-salon.webp" width="1600" height="1200" loading="lazy" alt="Baila de Dolores, 80 × 100 cm, hung above a 1.80 m oak sideboard" data-i18n-attr="alt:room.alt">
+  <p data-i18n="room.c">To-scale simulation: 80 × 100 cm above a 1.80 m sideboard.</p>
+</section>
 
 <footer>VIRTOS · VIRTOS.FR</footer>
 
@@ -103,8 +107,8 @@ footer{text-align:center;padding:28px 16px 40px;font:400 10.5px Inter;letter-spa
 (function(){
   if (window.I18N) {
     I18N.add({
-      en:{eyebrow:'Original painting · Private viewing',date:'12 December 2026',k1:'Technique',v1:'Acrylic · spray paint · oil · airbrush',k2:'Support',v2:'Cotton canvas',k3:'Format',k4:'Edition',v4:'Unique piece 1/1, signed and dated',k5:'Certificate',v5:'Certificate of authenticity included',k6:'Price',c1:'Acquire via Instagram',c2:'Enquire by email',scale:'Scale: 80 × 100 cm beside a 1.75 m figure',zoom:'View full screen',alt:'Baila de Dolores, Virtos, 2026 — a ballerina in a pink tutu en pointe'},
-      fr:{eyebrow:'Œuvre originale · Présentation privée',date:'12 décembre 2026',k1:'Technique',v1:'Acrylique · aérosol · huile · aérographe',k2:'Support',v2:'Toile de coton',k3:'Format',k4:'Édition',v4:'Pièce unique 1/1, signée et datée',k5:'Certificat',v5:"Certificat d'authenticité inclus",k6:'Prix',c1:'Acquérir via Instagram',c2:'Écrire par e-mail',scale:"Échelle : 80 × 100 cm à côté d'une silhouette de 1,75 m",zoom:'Voir en plein écran',alt:'Baila de Dolores, Virtos, 2026 — une ballerine en tutu rose sur pointes'}
+      en:{eyebrow:'Original painting · Private viewing',date:'12 December 2026',k1:'Technique',v1:'Acrylic · spray paint · oil · airbrush',k2:'Support',v2:'Cotton canvas',k3:'Format',k4:'Edition',v4:'Unique piece 1/1, signed and dated',k5:'Certificate',v5:'Certificate of authenticity included',k6:'Price',c1:'Acquire via Instagram',c2:'Enquire by email',"room.h":'In situ',"room.c":'To-scale simulation: 80 × 100 cm above a 1.80 m sideboard.',"room.alt":'Baila de Dolores, 80 × 100 cm, hung above a 1.80 m oak sideboard',zoom:'View full screen',alt:'Baila de Dolores, Virtos, 2026 — a ballerina in a pink tutu en pointe'},
+      fr:{eyebrow:'Œuvre originale · Présentation privée',date:'12 décembre 2026',k1:'Technique',v1:'Acrylique · aérosol · huile · aérographe',k2:'Support',v2:'Toile de coton',k3:'Format',k4:'Édition',v4:'Pièce unique 1/1, signée et datée',k5:'Certificat',v5:"Certificat d'authenticité inclus",k6:'Prix',c1:'Acquérir via Instagram',c2:'Écrire par e-mail',"room.h":'En situation',"room.c":'Simulation à l’échelle : 80 × 100 cm au-dessus d’un buffet de 1,80 m.',"room.alt":'Baila de Dolores, 80 × 100 cm, accrochée au-dessus d’un buffet en chêne de 1,80 m',zoom:'Voir en plein écran',alt:'Baila de Dolores, Virtos, 2026 — une ballerine en tutu rose sur pointes'}
     });
     I18N.init();
   }
