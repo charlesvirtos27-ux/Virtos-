@@ -9,7 +9,7 @@
 <meta name="description" content="Untitled — Virtos. Original painting, 60 × 80 cm.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Untitled — Virtos">
-<meta property="og:description" content="Peinture originale · 60 × 80 cm">
+<meta property="og:description" content="Peinture originale · 60 × 80 cm · Vendue">
 <meta property="og:image" content="https://virtos.fr/assets/img/femme-chapeau-2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f4ef">
@@ -41,6 +41,7 @@ dt{font:400 10.5px/1.9 Inter;letter-spacing:.24em;text-transform:uppercase;color
 dd{font-size:14.5px}
 .price{display:flex;align-items:baseline;justify-content:space-between;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
 .price strong{font:500 34px "Cormorant Garamond",serif;letter-spacing:.01em;font-variant-numeric:lining-nums}
+.sold{display:inline-block;vertical-align:middle;margin-left:12px;padding:5px 12px;border:1px solid var(--rose);border-radius:999px;color:var(--rose);font:500 11px Inter;letter-spacing:.24em;text-transform:uppercase}
 .cta{display:grid;gap:10px;margin-top:26px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;text-decoration:none;font:500 12px Inter;letter-spacing:.2em;text-transform:uppercase;transition:background .2s,color .2s}
 .btn.primary{background:var(--ink);color:var(--bg)}
@@ -80,9 +81,9 @@ footer{text-align:center;padding:28px 16px 40px;font:400 10.5px Inter;letter-spa
       <dt data-i18n="k3">Format</dt><dd>60 × 80 cm</dd>
       <dt data-i18n="k4">Edition</dt><dd data-i18n="v4">Unique original</dd>
     </dl>
-    <div class="price"><span class="eyebrow" data-i18n="k6">Price</span><strong data-i18n="v6">On request</strong></div>
+    <div class="price"><span class="eyebrow" data-i18n="k6">Price</span><strong>350 € <em class="sold" data-i18n="v6">Sold</em></strong></div>
     <div class="cta">
-      <a class="btn primary" href="https://ig.me/m/virtuoz.askip" target="_blank" rel="noopener" data-i18n="c1">Acquire via Instagram</a>
+      <a class="btn primary" href="https://ig.me/m/virtuoz.askip" target="_blank" rel="noopener" data-i18n="c1">Write on Instagram</a>
       <a class="btn ghost" href="mailto:virtos.charles-pro@outlook.com?subject=Untitled" data-i18n="c2">Enquire by email</a>
     </div>
   </section>
@@ -103,8 +104,8 @@ footer{text-align:center;padding:28px 16px 40px;font:400 10.5px Inter;letter-spa
 (function(){
   if (window.I18N) {
     I18N.add({
-      en:{eyebrow:'Original painting · Private viewing',k3:'Format',k4:'Edition',v4:'Unique original',k6:'Price',v6:'On request',c1:'Acquire via Instagram',c2:'Enquire by email',"room.h":'In situ',"room.c":'To-scale simulation: 60 × 80 cm above a 1.80 m sideboard.',"room.alt":'Untitled, 60 × 80 cm, hung above a 1.80 m oak sideboard',zoom:'View full screen',alt:'Untitled, Virtos — a woman with curly brown hair in a wide beige hat, a red dress and a fur stole, on a pink background'},
-      fr:{eyebrow:'Œuvre originale · Présentation privée',k3:'Format',k4:'Édition',v4:'Original unique',k6:'Prix',v6:'Sur demande',c1:'Acquérir via Instagram',c2:'Écrire par e-mail',"room.h":'En situation',"room.c":'Simulation à l’échelle : 60 × 80 cm au-dessus d’un buffet de 1,80 m.',"room.alt":'Untitled, 60 × 80 cm, accrochée au-dessus d’un buffet en chêne de 1,80 m',zoom:'Voir en plein écran',alt:'Untitled, Virtos — une femme aux cheveux bruns bouclés, grand chapeau beige, robe rouge et étole de fourrure, sur fond rose'}
+      en:{eyebrow:'Original painting · Private viewing',k3:'Format',k4:'Edition',v4:'Unique original',k6:'Price',v6:'Sold',c1:'Write on Instagram',c2:'Enquire by email',"room.h":'In situ',"room.c":'To-scale simulation: 60 × 80 cm above a 1.80 m sideboard.',"room.alt":'Untitled, 60 × 80 cm, hung above a 1.80 m oak sideboard',zoom:'View full screen',alt:'Untitled, Virtos — a woman with curly brown hair in a wide beige hat, a red dress and a fur stole, on a pink background'},
+      fr:{eyebrow:'Œuvre originale · Présentation privée',k3:'Format',k4:'Édition',v4:'Original unique',k6:'Prix',v6:'Vendue',c1:'Écrire sur Instagram',c2:'Écrire par e-mail',"room.h":'En situation',"room.c":'Simulation à l’échelle : 60 × 80 cm au-dessus d’un buffet de 1,80 m.',"room.alt":'Untitled, 60 × 80 cm, accrochée au-dessus d’un buffet en chêne de 1,80 m',zoom:'Voir en plein écran',alt:'Untitled, Virtos — une femme aux cheveux bruns bouclés, grand chapeau beige, robe rouge et étole de fourrure, sur fond rose'}
     });
     I18N.init();
   }
