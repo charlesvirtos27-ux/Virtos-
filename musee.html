@@ -124,7 +124,7 @@
       <div class="worlds" id="worlds" role="group" aria-label="Settings" data-i18n-attr="aria-label:mv.worlds"></div>
       <div class="act">
         <button class="nav" id="prev" type="button" aria-label="Previous painting" data-i18n-attr="aria-label:mv.prev">←</button>
-        <a class="cta" id="cta" href="contact.html"><span data-i18n="mv.cta">Bring it home</span><i aria-hidden="true">→</i></a>
+        <a class="cta" id="cta" href="contact.html" target="_top"><span data-i18n="mv.cta">Bring it home</span><i aria-hidden="true">→</i></a>
         <button class="nav" id="next" type="button" aria-label="Next painting" data-i18n-attr="aria-label:mv.next">→</button>
       </div>
     </div>
@@ -199,7 +199,8 @@
     var T = I18N.t, $ = function (id) { return document.getElementById(id); };
     var reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     var touch = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
-    var cur = 0, world = 'salon';
+    var cur = 0, world = 'gallery';
+    var FICHES = { 'clown-diable-3': 'archer.html' };   // pièces qui ont une fiche de prix
     var seriesLabel = function () { return T(SERIES[sid].label); };
     var name = function (w) { return w.title ? '“' + w.title + '”' : T('mv.untitled'); };
 
@@ -211,10 +212,10 @@
       $('count').textContent = (cur < 9 ? '0' : '') + (cur + 1) + ' / ' + (WORKS.length < 10 ? '0' : '') + WORKS.length;
       $('title').textContent = name(w);
       $('meta').textContent = T('mv.meta', { w: w.cm[0], h: w.cm[1] }) + (w.year ? ' · ' + w.year : '');
-      var t = name(w).replace(/[“”]/g, '');
-      $('cta').href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(T('mv.mail.subj', { t: t, s: seriesLabel() })) + '&body=' + encodeURIComponent(T('mv.mail.body', { t: t, s: seriesLabel(), w: T('mail.w.' + world) }));
+      // le bouton ouvre la fiche de la pièce si elle en a une, sinon la page Contact
+      $('cta').href = FICHES[w.key] ? FICHES[w.key] + '?from=workpiece' : 'contact.html';
       $('worlds').innerHTML = WORLDS.map(function (k) { return '<button type="button" data-w="' + k + '" aria-pressed="' + (k === world) + '">' + T('w.' + k) + '</button>'; }).join('');
-      try { history.replaceState(null, '', '#' + w.key + (world !== 'salon' ? '/' + world : '')); } catch (e) {}
+      try { history.replaceState(null, '', '#' + w.key + (world !== 'gallery' ? '/' + world : '')); } catch (e) {}
     }
     I18N.onChange(function () { $('hint').textContent = T(touch ? 'mv.hint.touch' : 'mv.hint.desk'); fillCard(); });
     (function () {   // adresse directe : musee.html#dolo1/loft ; la série se déduit de l'œuvre
@@ -578,8 +579,16 @@
       var dx = e.clientX - drag.x0, dt = performance.now() - drag.t; canvas.classList.remove('drag');
       // sur téléphone, un balayage franc change d'œuvre
       if (e.pointerType !== 'mouse' && Math.abs(dx) > 60 && dt < 600) { look.tx = drag.lx; go(dx < 0 ? 1 : -1); }
+      // un simple toucher sur la toile ouvre sa fiche
+      else if (e.target === canvas && Math.hypot(dx, e.clientY - drag.y0) < 10 && dt < 600 && FICHES[WORKS[cur].key] && onPainting(e)) window.top.location.href = $('cta').href;
       drag = null;
     });
+
+    function onPainting(e) {
+      var ray = new THREE.Raycaster();
+      ray.setFromCamera(new THREE.Vector2((e.clientX / window.innerWidth) * 2 - 1, 1 - (e.clientY / window.innerHeight) * 2), camera);
+      return ray.intersectObject(painting, true).length > 0;
+    }
 
     window.addEventListener('hashchange', function () {
       var h = location.hash.slice(1).split('/'), ok = false;

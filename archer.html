@@ -22,7 +22,7 @@
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:300 15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,5vw,56px)}
+header{padding-right:120px!important;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,5vw,56px)}
 .mark{font:500 13px Inter;letter-spacing:.42em;text-decoration:none}
 .lang{font:400 11px Inter;letter-spacing:.18em;color:var(--mute)}
 .lang button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:4px}
@@ -63,6 +63,7 @@ footer{text-align:center;padding:28px 16px 40px;font:400 10.5px Inter;letter-spa
 <body>
 <header>
   <span class="mark">VIRTOS</span>
+  <a class="lang" id="retour" href="workpiece.html" data-i18n="nav.back" hidden>← Back</a>
 </header>
 
 <main>
@@ -85,6 +86,7 @@ footer{text-align:center;padding:28px 16px 40px;font:400 10.5px Inter;letter-spa
     <div class="cta">
       <a class="btn primary" href="https://ig.me/m/virtuoz.askip" target="_blank" rel="noopener" data-i18n="c1">Acquire via Instagram</a>
       <a class="btn ghost" href="mailto:virtos.charles-pro@outlook.com?subject=Archer%3F" data-i18n="c2">Enquire by email</a>
+      <a class="btn ghost" href="workpiece.html#vue-clown-diable-3" data-i18n="c3">See it in other settings</a>
     </div>
   </section>
 </main>
@@ -104,11 +106,12 @@ footer{text-align:center;padding:28px 16px 40px;font:400 10.5px Inter;letter-spa
 (function(){
   if (window.I18N) {
     I18N.add({
-      en:{eyebrow:'Original painting · Private viewing',k2:'Support',v2:'Canvas',k3:'Format',k4:'Edition',v4:'Unique original, signed',k6:'Price',c1:'Acquire via Instagram',c2:'Enquire by email',"room.h":'In situ',"room.c":'To-scale simulation: 60 × 80 cm above a 1.80 m sideboard.',"room.alt":'Archer?, 60 × 80 cm, hung above a 1.80 m oak sideboard',zoom:'View full screen',alt:'Archer?, Virtos — a grinning clown with red devil horns and green hair, in a green jacket holding a pistol, on an orange background'},
-      fr:{eyebrow:'Œuvre originale · Présentation privée',k2:'Support',v2:'Toile',k3:'Format',k4:'Édition',v4:'Original unique, signé',k6:'Prix',c1:'Acquérir via Instagram',c2:'Écrire par e-mail',"room.h":'En situation',"room.c":'Simulation à l’échelle : 60 × 80 cm au-dessus d’un buffet de 1,80 m.',"room.alt":'Archer?, 60 × 80 cm, accrochée au-dessus d’un buffet en chêne de 1,80 m',zoom:'Voir en plein écran',alt:'Archer?, Virtos — un clown souriant aux cornes rouges et aux cheveux verts, en veste verte, un pistolet à la main, sur fond orange'}
+      en:{eyebrow:'Original painting · Private viewing',k2:'Support',v2:'Canvas',k3:'Format',k4:'Edition',v4:'Unique original, signed',k6:'Price',c1:'Acquire via Instagram',c2:'Enquire by email',c3:'See it in other settings',"room.h":'In situ',"room.c":'To-scale simulation: 60 × 80 cm above a 1.80 m sideboard.',"room.alt":'Archer?, 60 × 80 cm, hung above a 1.80 m oak sideboard',zoom:'View full screen',alt:'Archer?, Virtos — a grinning clown with red devil horns and green hair, in a green jacket holding a pistol, on an orange background'},
+      fr:{eyebrow:'Œuvre originale · Présentation privée',k2:'Support',v2:'Toile',k3:'Format',k4:'Édition',v4:'Original unique, signé',k6:'Prix',c1:'Acquérir via Instagram',c2:'Écrire par e-mail',c3:'Voir dans d’autres décors',"room.h":'En situation',"room.c":'Simulation à l’échelle : 60 × 80 cm au-dessus d’un buffet de 1,80 m.',"room.alt":'Archer?, 60 × 80 cm, accrochée au-dessus d’un buffet en chêne de 1,80 m',zoom:'Voir en plein écran',alt:'Archer?, Virtos — un clown souriant aux cornes rouges et aux cheveux verts, en veste verte, un pistolet à la main, sur fond orange'}
     });
     I18N.init();
   }
+  if(/[?&]from=workpiece/.test(location.search)){document.getElementById('retour').hidden=false;}
   var lb=document.getElementById('lb');
   document.getElementById('open').onclick=function(){lb.classList.add('on')};
   lb.onclick=function(){lb.classList.remove('on')};
