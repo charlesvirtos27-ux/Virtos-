@@ -22,7 +22,7 @@
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:300 15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,5vw,56px)}
+header{padding-right:120px!important;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(16px,5vw,56px)}
 .mark{font:500 13px Inter;letter-spacing:.42em;text-decoration:none}
 .lang{font:400 11px Inter;letter-spacing:.18em;color:var(--mute)}
 .lang button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:4px}
@@ -64,6 +64,7 @@ footer{text-align:center;padding:28px 16px 40px;font:400 10.5px Inter;letter-spa
 <body>
 <header>
   <span class="mark">VIRTOS</span>
+  <a class="lang" id="retour" href="workpiece.html" data-i18n="nav.back" hidden>← Back</a>
 </header>
 
 <main>
@@ -109,6 +110,7 @@ footer{text-align:center;padding:28px 16px 40px;font:400 10.5px Inter;letter-spa
     });
     I18N.init();
   }
+  if(/[?&]from=workpiece/.test(location.search)){document.getElementById('retour').hidden=false;}
   var lb=document.getElementById('lb');
   document.getElementById('open').onclick=function(){lb.classList.add('on')};
   lb.onclick=function(){lb.classList.remove('on')};
